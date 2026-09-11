@@ -45,6 +45,7 @@ ADD/
     ├── GENERATOR.md          → BUILD: A.SPEC finalizada → código en change_surface
     ├── VERIFIER.md            → PROVE: contrato declarado vs prueba explícita
     ├── TRACE.md              → trazabilidad vs hechos del repo (ancla SHA)
+    ├── JUDGE.md              → contradicción concreta: local vs sistémica
     └── README.md             → índice + protocolo de lanzamiento vía Task
 ```
 
@@ -96,10 +97,12 @@ probado atrás.
 | IMPLEMENT    | `task-tools/GENERATOR.md`| A.SPEC finalizada → código en change_surface    |
 | VERIFY       | `task-tools/VERIFIER.md`  | contrato declarado vs prueba explícita         |
 | INTEGRATE    | `task-tools/TRACE.md`   | trazabilidad vs hechos del repo (ancla SHA)     |
+| JUDGE        | `task-tools/JUDGE.md`   | contradicción concreta → local vs sistémica     |
 | COMPOSE      | skill `composer-gate-add/` | gate de integración set/release (owner + checks) — acción de primer plano del agente principal |
 
-Los jueces del ciclo (SPEC-REVIEWER, GENERATOR, VERIFIER, TRACE)
-viven en `task-tools/` (contexto limpio vía `Task`). Atomizer vive como skill.
+Los jueces y workers del ciclo (SPEC-REVIEWER, GENERATOR, VERIFIER, TRACE,
+JUDGE) viven en `task-tools/` (contexto limpio vía `Task`). Atomizer vive como
+skill.
 
 ## Principio central: AAA
 

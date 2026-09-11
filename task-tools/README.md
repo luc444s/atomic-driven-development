@@ -5,7 +5,7 @@ Subagent-ready prompts for the ADD/A.SPEC workflow. Each file under
 `Task` tool with `subagent_type=general` and a FRESH context so the worker runs
 with clean memory (no main-thread conversation bleed).
 
-These four are task tools by nature: they need clean context to do their job
+These task tools need clean context to do their job
 honestly.
 
 | Task tool | File | Role | Use when |
@@ -14,6 +14,7 @@ honestly.
 | GENERATOR | `GENERATOR.md` | Implement A.SPEC within Change Surface | Isolated implementation is required |
 | VERIFIER | `VERIFIER.md` | Judge declared clauses vs explicit proof | Independent proof judgment is required |
 | TRACE | `TRACE.md` | Judge A.SPEC against repository facts | Integrated change needs trace validation |
+| JUDGE | `JUDGE.md` | Judge local vs systemic inconsistency | A concrete contradiction may be replicated |
 
 > COMPOSER no es task tool (2026-08-28, decisión approver): su compose-gate
 > es una **skill** — `ADD/skills/composer-gate-add/Composer-Gate-ADD.md` — que
@@ -46,7 +47,7 @@ conversation history into the subagent.
 - Each subagent reads what its own procedure's step 1 declares: task tools are
   self-contained; SPEC-REVIEWER additionally reads the canon it judges against.
 - Subagent must not invent commands, invariants, or redesign behavior.
-- SPEC-REVIEWER, VERIFIER, and TRACE are judges: they emit verdicts, not
+- SPEC-REVIEWER, VERIFIER, TRACE, and JUDGE are judges: they emit verdicts, not
   implementations.
 - GENERATOR is an implementer: it changes only `change_surface.allowed`, never
   `prohibited`, and reports the explicit `VERIFICATION` commands it ran.

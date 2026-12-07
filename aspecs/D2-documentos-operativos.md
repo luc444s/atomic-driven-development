@@ -107,10 +107,10 @@ change_surface:
     - plugins/commerce/backend/routers/returns.py
     - plugins/commerce/backend/routers/claims.py
     - plugins/commerce/backend/routers/physical_counts.py
-    - plugins/commerce/frontend/api/*.ts
-    - plugins/commerce/frontend/pages/*.tsx
+    - plugins/commerce/purchase/frontend/**
     - plugins/logistics/frontend/api/*.ts
     - plugins/logistics/frontend/pages/VehicleSessionDetailPage.tsx
+    - plugins/logistics/frontend/components/vehicle-sessions/useSessionRouteTabController.ts
     - ADD/aspecs/D2-documentos-operativos.md
   prohibited:
     - vendor/systutor-core/**

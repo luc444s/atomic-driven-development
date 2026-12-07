@@ -25,7 +25,8 @@ La conciliación se hace **con la carga todavía en el vehículo**:
 2. `RETURNING → AWAITING_RECONCILIATION` es una transición nueva (`begin_session_reconciliation`),
    sin `TRANSFER_IN` ni cambios de estado de cilindros.
 3. En `AWAITING_RECONCILIATION` la vista de conciliación deriva lo esperado del stock del almacén
-   móvil + cilindros físicamente en el vehículo, y el conteo registra diferencias reales.
+   móvil y los cilindros físicamente en el vehículo **sin duplicar el mismo envase** (1 envase
+   lleno = 1 unidad de stock), y el conteo registra diferencias reales.
 4. El retorno físico (stock + cilindros a bodega) ocurre **solo al cerrar**, dentro de la misma
    transacción que valida el conteo `MATCHED` sin discrepancias abiertas.
 
@@ -53,7 +54,7 @@ La conciliación se hace **con la carga todavía en el vehículo**:
 - **Pre:** tras volver de ruta, la jornada entra a conciliación con el vehículo vacío (stock y cilindros ya devueltos); el conteo nunca tiene líneas.
 - **Post:**
   - `begin_session_reconciliation` deja la sesión en `AWAITING_RECONCILIATION` conservando intactos el stock del almacén móvil y los cilindros con `session_id` en estados retornables.
-  - `get_reconciliation_view` en ese estado devuelve líneas con `expected_quantity > 0` por cada producto con carga móvil o cilindros en el vehículo.
+  - `get_reconciliation_view` en ese estado devuelve líneas con `expected_quantity > 0` por cada producto con carga móvil o cilindros en el vehículo, tomando el mayor de ambas fuentes para no contar dos veces el mismo envase.
   - `record_reconciliation_count` compara contra esas líneas (MATCHED/HAS_DIFF reales).
   - `close_vehicle_session` ejecuta `TRANSFER_IN` del remanente y devuelve los cilindros a `session.origin_warehouse_id` antes de cerrar; al terminar, el almacén móvil queda en 0 y la jornada en `CLOSED`.
   - Si no hay stock ni cilindros que devolver, el cierre no crea operaciones vacías.
@@ -68,6 +69,7 @@ invariants:
   - "close_vehicle_session sigue exigiendo conciliación registrada MATCHED y sin discrepancias abiertas."
   - "close_vehicle_session no crea TRANSFER_IN vacío cuando el almacén móvil está en 0 y no hay cilindros retornables."
   - "El stock origen vuelve a su cantidad previa a la carga tras el cierre (ida y vuelta simétrica)."
+  - "Un cilindro cargado desde stock no incrementa el esperado dos veces: max(saldo móvil, cilindros físicos por producto)."
   - "Outbound/return/cancel/replan mantienen su comportamiento salvo el momento del retorno físico."
   - "Tenant isolation se mantiene en todas las consultas nuevas."
 ```
@@ -174,7 +176,7 @@ structural_constraints:
 - Requirement: conciliación debe hacerse en el vehículo (decisión del approver, 2026-12-07).
 - owner: agente OpenCode (SubQ Savant)
 - approver: Lucas (approver humano del repo)
-- Commit: pendiente
+- Commit: 2acb0df
 - Deployment: no aplica (dev local)
 
 ## Definition of Done

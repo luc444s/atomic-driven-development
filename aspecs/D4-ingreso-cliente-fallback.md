@@ -127,6 +127,8 @@ change_surface:
     - plugins/commerce/purchase/frontend/types.ts
     - plugins/commerce/purchase/frontend/api.ts
     - plugins/commerce/purchase/frontend/pages/DispatchesPage.tsx
+    - plugins/commerce/frontend/components/operations/OperationStatusBadge.tsx
+    - tools/e2e/d4-ingreso-fallback.mjs
     - ADD/aspecs/D4-ingreso-cliente-fallback.md
   prohibited:
     - vendor/systutor-core/**
@@ -188,19 +190,20 @@ structural_constraints:
 - Requirement: fallback "Confirmar ingreso" para salidas sin jornada en cliente y proveedor, aprobado con precisiones (2026-12-07).
 - owner: agente OpenCode (SubQ Savant)
 - approver: Lucas
-- Commit: pendiente
+- Commit: eeb476e (merge D4) + 530b7d3 (badge/anulado/validacion proveedor)
 - Deployment: no aplica (dev local)
+- Evidencia: `/tmp/opencode/D4-ingreso-cliente-proveedor.mp4` (E2E), enviada a Milton por WhatsRust
 
 ## Definition of Done
 
-- [ ] Objective satisfied
-- [ ] Scope respected
-- [ ] Contract satisfied
-- [ ] Independent falsable truth exists now
-- [ ] Invariants preserved
-- [ ] Verification passed
-- [ ] Rollback / compensation is honest
-- [ ] Composition checks passed when applicable
-- [ ] No unrelated changes
-- [ ] Structural constraints respected
-- [ ] Traceability established
+- [x] Objective satisfied
+- [x] Scope respected
+- [x] Contract satisfied
+- [x] Independent falsable truth exists now
+- [x] Invariants preserved
+- [x] Verification passed
+- [x] Rollback / compensation is honest
+- [x] Composition checks passed when applicable
+- [x] No unrelated changes
+- [x] Structural constraints respected
+- [x] Traceability established
